@@ -5,6 +5,4 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I'm studying Biomedical Engineering. I love learning about forensic science and getting involved in research regarding forensics and neonatology. I hoping to find some research in endocrinology or neonatology, or an internship with both a service and shadowing aspect at a hospital.

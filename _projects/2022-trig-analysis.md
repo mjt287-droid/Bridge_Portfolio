@@ -1,10 +1,9 @@
 ---
 layout: project
-title: Analysis of Functions
-description: Class project with Graphs
+title: Gorge pedestrian bridge design
+description: Class project bridge truss design
 technologies:
-  - MATLAB
-  - Python
+  - 
 featured: false   # change to true to always show this project on your home page
 image: /assets/images/function-graph.png
 imagealt: Line plot titled "Analysis of Standard Functions" showing sin(x), cos(x) and 0.1*tan(x) for x from 0 to 10
@@ -13,24 +12,34 @@ imagealt: Line plot titled "Analysis of Standard Functions" showing sin(x), cos(
 > 📄 **Example page.** Replace all of it with your own project. The Latin text below is
 > filler, here to show what a finished page looks like.
 
-As part of a class project...Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut nec accumsan leo. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Aenean faucibus luctus est, sed bibendum tellus. Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+For this class project I had to come up with a bridge design for a pedestrian walkway over a gorge. It had to be 12 m long and 2-3m high, and be able to hold a load of 30 kN, along with a couple of other conditions. I first made a sketch of those conditions so I could keep them in mind as I worked on the bridge truss.
+![Sketch of conditions]({{ "/assets/images/Conditions.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+
+Then I started making some initial sketches of different versions of a truss I could use for the bridge. I knew the bridge wasn't very long, but I also didn't want a truss with two few members, as I was afraid that it would leave the bridge weak if any of them were damaaged at any point. I also didn't want a truss with too many members as I was worried it would use up much more material than necessary and end up being far more costly than it needed to be.
+![Initial Skecthes/Ideas/Considerations]({{ "/assets/images/Initial Sketches.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+
+I ended up settling on a simple (warren truss I believe?) maybe up of eleven rotating triangles, with each triangle being 2m both in height and length. I drew my FBD for the truss next, but quickly recognized that I would need to write any reaction forces in terms of both the dstributed weight of the bridge, W, and the applied load that truss was experiencing. However, since I was looking at one of the two trusses that would make up the bridge, for my FBD and caclulations I split the applied load into two, namely 15kN.
+![FBD]({{ "/assets/images/FBD + Drawing.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+
+I recognized that due to the equilibrium equations, the horizontal reaction force at A would be zero, and due to symmetry both certical reactions at A and G would be 1/2 the combined weight of the bridge truss and applied load.
+
+Following that I began my force analysis, redrawing my FBD to set up a Method of Joints calculation in order to identify the members that would be under the most stress and therefore would reach failure first of the different truss members.
+![Method of Joints Setup]({{ "/assets/images/Member_Analysis.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+
+After that I went through the process of Method of Sections to find all the individual forces and progress with my analysis.
+![Method of Joints Calculation]({{ "/assets/images/Method_of_Joints.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+![Method of Joints Results]({{ "/assets/images/Member_Forces.jpg" | relative_url }}){: .inline-image-r style="width: 70px"}
+I was able to find that members CD and DE had the greatest tensive stress aand member JK had the greatest compressive stress. With that, I knew which members I needed to test to ensure that my structure wouldn't fail.
+
+Next up I selected my material and wide-flange beam. I went with ASTM-A992 Grade steel so that I could create a strong structure while minizing the wide-flange beam and therefore area of the members in order to hopefully find not too costly of a project. I ended deciding on W4 x 13 as my wide-flange beam because of this.
+I then went on to calculate the total load my truss would be under, and ensure that the tension  and compression the members underwent would be within the scope of the material I had chosen. The stress I calculated was well under what I had calculated as my limit, which I had done by diving the allowed stress of the material by the factor of safety (2). The greatest stress I got was 7.36 MPa, which was well under 172.5 MPa and therefore would result in a safe structure.
+![Material Analysis]({{ "/assets/images/Material_Analysis.jpg" | relative_url }}){: .inline-image-r style="width: 170px"}
+
+After ensuring that my truss could handle the applied stress, I moved on to making sure it wouldn't deflect more than 25 mm. Since my truss is very symmetrical and the supports are at the ends, I knew the greatets deflection would happen at the center of my truss at point D, so using the Unit Load Method, I calculated the bending force that the section of the bridge would undergo. It came out to 0.75 mm, which was well under what was given in my conditions and let me know that the structure was solid and safe to walk across.
+![Material Analysis]({{ "/assets/images/Material_Analysis.jpg" | relative_url }}){: .inline-image-r style="width: 140px"}
+
+After going through this process and seeing my results, I recognize that I could have come up with a multitude of different bridge designs that would most likley end up in a less costly project. The limit on deflection is more of a concern to my bridge than the limit on stress, but I could have reduced the number of members, chosen a less strong/less costly material that also would have been sufficient to counteract the stress on the members, of made the flange even smaller in order to reduce the amount of and cost of material in the project.
 
 
-Aenean faucibus luctus est, sed bibendum tellus. Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
-
-
-This is how I solved the problem:
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-x = np.linspace(0, 10, 500)
-plt.plot(x, np.sin(x), label="sin(x)")
-plt.plot(x, np.cos(x), label="cos(x)")
-plt.legend()
-```
-
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
 
 
